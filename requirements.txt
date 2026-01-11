@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+rembg[cpu]
+opencv-python
+Pillow
+numpy
+python-multipart
