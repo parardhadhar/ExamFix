@@ -173,6 +173,15 @@
         let currentMode = 'photo';
         const THEME_KEY = 'examfix-theme';
 
+        // Use local backend when running on your own machine,
+        // and Railway when hosted online.
+        const IS_LOCAL = (location.hostname === '' ||
+                          location.hostname === 'localhost' ||
+                          location.hostname === '127.0.0.1');
+        const API_BASE = IS_LOCAL
+            ? 'http://127.0.0.1:8000'
+            : 'https://examfix-production.up.railway.app';
+
         // --- LOGIC ---
         function applyTheme(theme) {
             const body = document.body;
@@ -345,7 +354,7 @@
             }
 
             try {
-                const response = await fetch('https://examfix-production.up.railway.app/fix-photo', {
+                const response = await fetch(`${API_BASE}/fix-photo`, {
                     method: 'POST',
                     body: formData
                 });
